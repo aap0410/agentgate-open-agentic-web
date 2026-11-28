@@ -1,5 +1,10 @@
 # Devpost Submission Copy: Open Agentic Web Challenge
 
+## Try It Out Links
+* **Live Website URL**: https://aap0410.github.io/agentgate-open-agentic-web/
+* **Agent Manifest JSON**: https://aap0410.github.io/agentgate-open-agentic-web/agent-manifest.json
+* **GitHub Repository**: https://github.com/aap0410/agentgate-open-agentic-web
+
 ## Project Title
 AgentGate: Policy Firewall, Verifiable Receipts & Community Conformance Studio for the Open Agentic Web
 

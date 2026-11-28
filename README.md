@@ -1,5 +1,9 @@
 # AgentGate Trust Desk & Open Agentic Web Conformance Studio
 
+* **Live Agentic Site**: https://aap0410.github.io/agentgate-open-agentic-web/
+* **Public Manifest**: https://aap0410.github.io/agentgate-open-agentic-web/agent-manifest.json
+* **Source Repository**: https://github.com/aap0410/agentgate-open-agentic-web
+
 **AgentGate** is a static, browser-native Open Agentic Website conforming to the **Open Agentic Web MVP 0.3 specification** (`cognizant-ai-labs/agentic-web`), combined with a reusable community validator and policy firewall that every open agentic site publisher can run locally or deploy on static HTTPS hosting.
 
 ## Problem Solved
