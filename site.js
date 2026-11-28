@@ -183,7 +183,8 @@ async function init() {
     const target = document.getElementById("custom-audit-result");
     if (!baseInput) return;
     try {
-      const base = baseInput.endsWith("/") ? baseInput : `${baseInput}/`;
+      const resolvedBase = new URL(baseInput, window.location.href).href;
+      const base = resolvedBase.endsWith("/") ? resolvedBase : `${resolvedBase}/`;
       const manifestRes = await fetch(new URL("agent-manifest.json", base).href);
       const manifest = await manifestRes.json();
       const netHref = new URL(manifest.networks[0].hocon, base).href;
