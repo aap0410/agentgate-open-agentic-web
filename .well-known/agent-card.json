@@ -1,0 +1,23 @@
+{
+  "name": "AgentGate Trust Desk",
+  "description": "Policy-enforced Open Agentic Web MVP 0.3 multi-agent procurement desk, community conformance auditor, and cryptographic WebCrypto receipt engine.",
+  "url": "./",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "skills": [
+    {
+      "id": "audit-agent-manifest",
+      "name": "Open Agentic Web MVP 0.3 Conformance Audit",
+      "description": "Validates agent-manifest.json, .network.json, links.json, sly_data isolation, and prompt-injection exposure."
+    },
+    {
+      "id": "policy-bounded-quote",
+      "name": "Policy-Bounded Peer Vendor Quote",
+      "description": "Resolves peer vendor_quote network under strict consent, sly_data filtering, and caller router isolation."
+    }
+  ]
+}

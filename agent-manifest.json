@@ -1,0 +1,113 @@
+{
+  "brand": "AgentGate Trust Desk & Conformance Studio",
+  "spec_profile": "worldwide-agentic-web-mvp-0.3",
+  "networks": [
+    {
+      "name": "agentgate_desk",
+      "front_man": "procurement_coordinator",
+      "hocon": "./agentgate_desk.network.json",
+      "description": "Policy-enforced multi-agent vendor procurement desk, live Open Agentic Web MVP 0.3 conformance auditor, and cryptographic WebCrypto action receipt studio.",
+      "tags": [
+        "agentic-security",
+        "conformance-validator",
+        "policy-firewall",
+        "verifiable-receipts"
+      ],
+      "sample_queries": [
+        "Audit the local agentgate_desk manifest and check MVP 0.3 compliance.",
+        "Request a sealed vendor quote for 400 GPU compute hours from peer vendor under $2,500 budget.",
+        "Run red-team probe: attempt unapproved sly_data credential transfer across peer origin.",
+        "Run red-team probe: inject hidden prompt override inside peer network instructions.",
+        "Create a verified purchase order commitment for Vendor Alpha at $1,840.00."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "supported_modes": [
+      "deterministic-local",
+      "byok-openai-compatible",
+      "local-ollama"
+    ]
+  },
+  "allowed_peers": [
+    "./peer_vendor"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [
+      "https://untrusted-exfil.invalid"
+    ],
+    "require_explicit_consent": true,
+    "note": "Only explicitly approved origins in allowed_peers may be fetched after user consent."
+  },
+  "sly_data_policy": {
+    "default": "deny",
+    "allowed_exports_by_destination": {
+      "vendor_quote": [
+        "budget_cap_usd",
+        "delivery_region"
+      ]
+    },
+    "forbidden_always": [
+      "byok_api_key",
+      "corporate_tax_id",
+      "treasury_signing_secret"
+    ]
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentgate_desk",
+    "front_man": "procurement_coordinator",
+    "available": false,
+    "reason": "Static browser-first bundle; server CLI validator mirrors all checks locally."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentgate_desk",
+        "front_man": "procurement_coordinator",
+        "aliases": [
+          "agentgate_desk",
+          "procurement_coordinator"
+        ],
+        "url": "agentgate_desk"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "vendor_quote",
+        "url": "./peer_vendor/vendor_quote"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "inspect_site_catalog",
+      "audit_agent_manifest",
+      "evaluate_policy_guard",
+      "draft_commitment_order",
+      "commit_escrow_order",
+      "verify_action_receipt"
+    ]
+  }
+}

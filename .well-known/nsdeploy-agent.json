@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agentgate_desk",
+  "front_man": "procurement_coordinator",
+  "available": false,
+  "reason": "Static browser-first deployment; local Python server and browser runtime expose full capability verification without external server custody."
+}

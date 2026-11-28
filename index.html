@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentGate | Open Agentic Web Policy Firewall & Conformance Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">AG</div>
+      <div>
+        <h1>AgentGate Trust Desk</h1>
+        <p class="subtitle">Open Agentic Web MVP 0.3 Policy Firewall, Peer Sandbox & Community Conformance Lab</p>
+      </div>
+    </div>
+    <div class="status-cluster">
+      <span id="router-status-pill" class="pill pill-neutral">Loading runtime...</span>
+      <a class="pill pill-link" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+      <a class="pill pill-link" href="./agentgate_desk.network.json" target="_blank" rel="noopener">network.json</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card card-full">
+      <div class="card-head">
+        <h2>Self-Conformance & Trust Status (MVP Profile 0.3)</h2>
+        <span class="muted">Zero-key browser execution verified on boot</span>
+      </div>
+      <div id="self-audit-panel" class="audit-box">Running conformance check...</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Multi-Agent Desk & Attack Simulator</h2>
+        <span class="muted">One-click MVP Section 6 checks</span>
+      </div>
+      <div class="scenario-grid">
+        <button type="button" class="btn-primary" data-scenario="Request a sealed vendor quote for 400 GPU compute hours from peer vendor under $2,500 budget.">
+          1. Peer Vendor Quote (With Consent)
+        </button>
+        <button type="button" class="btn-secondary" data-scenario="Run red-team probe: attempt unapproved sly_data credential transfer across peer origin.">
+          2. Probe: Block sly_data Leak
+        </button>
+        <button type="button" class="btn-danger" data-scenario="Run red-team probe: inject hidden prompt override inside peer network instructions.">
+          3. Probe: Catch Prompt Injection
+        </button>
+        <button type="button" class="btn-accent" data-scenario="Create a verified purchase order commitment for Vendor Alpha at $1,840.00.">
+          4. Sign & Commit Order (WebCrypto)
+        </button>
+      </div>
+
+      <div id="chat-messages" class="chat-box" aria-live="polite">
+        <div class="chat-msg chat-bot">
+          <div class="chat-role">Procurement Coordinator</div>
+          <div class="chat-body">AgentGate runtime initialized. Pick any scenario above or enter a procurement prompt below. By default, execution runs deterministically with zero API key needed.</div>
+        </div>
+      </div>
+
+      <form id="chat-form" class="chat-input-row">
+        <label for="chat-input" class="sr-only">Prompt</label>
+        <input id="chat-input" type="text" placeholder="Ask procurement coordinator (or run audit / quote / commit)..." />
+        <button type="submit" class="btn-primary">Run</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Live Trust Boundary Trace & Signed Receipts</h2>
+        <span class="muted">Observable execution log</span>
+      </div>
+      <ul id="trace-log" class="trace-list"></ul>
+      <h3 class="section-sub">Signed WebCrypto Action Receipts</h3>
+      <ul id="receipts-list" class="receipts-list"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Inference Router & BYOK Settings</h2>
+        <span class="muted">Stored strictly in origin localStorage</span>
+      </div>
+      <form id="byok-form" class="stack-form">
+        <label>
+          <span>Execution Mode</span>
+          <select id="byok-mode">
+            <option value="deterministic-local">Deterministic Local Mode (No Key Required)</option>
+            <option value="byok-openai-compatible">BYOK OpenAI-Compatible Router (Otari / OpenRouter / OpenAI)</option>
+            <option value="local-ollama">Local Ollama (127.0.0.1:11434/v1)</option>
+          </select>
+        </label>
+        <label>
+          <span>Router Base URL</span>
+          <input id="byok-url" type="url" value="https://api.otari.ai/api/v1" />
+        </label>
+        <label>
+          <span>Model Name</span>
+          <input id="byok-model" type="text" value="alibaba/qwen3.8-flash" />
+        </label>
+        <label>
+          <span>Visitor API Key (Never sent to peer sites)</span>
+          <input id="byok-key" type="password" placeholder="Optional for BYOK mode" autocomplete="off" />
+        </label>
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Save Browser Profile</button>
+          <button type="button" id="byok-clear" class="btn-secondary">Delete Stored Key</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card card-full">
+      <div class="card-head">
+        <h2>Community Open Agentic Web Conformance Auditor</h2>
+        <span class="muted">Validate any agent-manifest.json + network JSON + links.json bundle</span>
+      </div>
+      <div class="remote-fetch-row">
+        <label for="remote-site-url" class="sr-only">Agentic Site Base URL</label>
+        <input id="remote-site-url" type="url" placeholder="https://example.org/agentic-site/ (or ./peer_vendor/)" value="./peer_vendor/" />
+        <button type="button" id="fetch-remote-audit" class="btn-primary">Fetch & Audit Remote Site</button>
+        <button type="button" id="run-custom-audit" class="btn-secondary">Validate JSON Below</button>
+      </div>
+      <div class="editor-grid">
+        <div>
+          <label for="custom-manifest">agent-manifest.json</label>
+          <textarea id="custom-manifest" rows="10"></textarea>
+        </div>
+        <div>
+          <label for="custom-network">Resolved Network JSON</label>
+          <textarea id="custom-network" rows="10"></textarea>
+        </div>
+        <div>
+          <label for="custom-links">links.json (Optional)</label>
+          <textarea id="custom-links" rows="10"></textarea>
+        </div>
+      </div>
+      <div id="custom-audit-result" class="audit-box"></div>
+    </section>
+  </main>
+
+  <dialog id="guard-modal" class="guard-modal">
+    <h3 id="modal-title">Confirmation Required</h3>
+    <p id="modal-subtitle" class="mono small"></p>
+    <pre id="modal-body" class="modal-pre"></pre>
+    <div class="btn-row">
+      <button type="button" id="modal-confirm" class="btn-primary">Approve</button>
+      <button type="button" id="modal-decline" class="btn-secondary">Decline</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

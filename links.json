@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "agentgate_desk": {
+      "vendor_quote": "./peer_vendor/vendor_quote"
+    }
+  }
+}

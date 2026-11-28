@@ -1,0 +1,1 @@
+# Disable Jekyll processing so .well-known dotfiles are published intact.

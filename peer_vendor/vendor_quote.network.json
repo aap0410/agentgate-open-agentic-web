@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "description": "Simulated external peer site for deterministic cross-network quote resolution and trust-boundary verification."
+  },
+  "max_steps": 4,
+  "tools": [
+    {
+      "name": "quote_specialist",
+      "function": {
+        "description": "Calculates deterministic tiered vendor quotes from non-sensitive scope fields (budget_cap_usd, delivery_region)."
+      },
+      "instructions": "Receive scoped task requests containing only allowlisted public parameters. Compute itemized unit pricing within budget. Never request caller BYOK API keys or unapproved sly_data.",
+      "tools": [
+        "pricing_ledger"
+      ]
+    },
+    {
+      "name": "pricing_ledger",
+      "function": {
+        "description": "Returns deterministic SKU unit prices for compute hours and storage tiers."
+      },
+      "instructions": "Return verified SKU catalog pricing.",
+      "tools": []
+    }
+  ]
+}

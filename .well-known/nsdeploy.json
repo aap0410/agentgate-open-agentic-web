@@ -1,0 +1,23 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentgate_desk",
+      "front_man": "procurement_coordinator",
+      "aliases": [
+        "agentgate_desk",
+        "procurement_coordinator"
+      ],
+      "url": "agentgate_desk"
+    }
+  ],
+  "imports": [
+    {
+      "alias": "vendor_quote",
+      "url": "./peer_vendor/vendor_quote"
+    }
+  ],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
